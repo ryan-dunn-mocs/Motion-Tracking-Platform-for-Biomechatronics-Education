@@ -31,6 +31,9 @@
         <activity
             android:name=".SecondActivity"
             android:exported="false" />
+        <activity
+            android:name=".VisualizationActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

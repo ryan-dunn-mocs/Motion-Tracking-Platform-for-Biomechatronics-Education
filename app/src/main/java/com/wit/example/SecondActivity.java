@@ -1,6 +1,6 @@
-
 package com.wit.example;
 
+import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
@@ -61,7 +61,7 @@ public class SecondActivity extends AppCompatActivity {
         selectedFileText = findViewById(R.id.selectedFileText);
 
         backButton.setOnClickListener(v -> finish());
-        
+
         // user presses "Select CSV File"
         // then they select "Internal Storage" folder
         // then they select "Download" folder
@@ -95,6 +95,10 @@ public class SecondActivity extends AppCompatActivity {
                             Toast.LENGTH_LONG).show();
 
                     Log.d(TAG, "Parsed records: " + loadedSensorData.size());
+
+                    // open the 3D visualization with the loaded data
+                    VisualizationActivity.data = loadedSensorData;
+                    startActivity(new Intent(this, VisualizationActivity.class));
                 });
             } catch (Exception e) {
                 Log.e(TAG, "Failed to parse CSV", e);
