@@ -36,6 +36,8 @@ public class SecondActivity extends AppCompatActivity {
         public String asX, asY, asZ;
         public String angleX, angleY, angleZ;
         public String hX, hY, hZ;
+
+        public String q0, q1, q2, q3;
         public String temperature, batteryPercentage, version;
     }
 
@@ -160,6 +162,11 @@ public class SecondActivity extends AppCompatActivity {
                     d.hX = get(v, columns, "hx");
                     d.hY = get(v, columns, "hy");
                     d.hZ = get(v, columns, "hz");
+
+                    d.q0 = get(v, columns, "q0");
+                    d.q1 = get(v, columns, "q1");
+                    d.q2 = get(v, columns, "q2");
+                    d.q3 = get(v, columns, "q3");
 
                     d.temperature = get(v, columns, "temperature");
                     d.batteryPercentage = get(v, columns, "batterypercentage");

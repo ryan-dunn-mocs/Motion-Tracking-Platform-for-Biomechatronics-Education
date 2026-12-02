@@ -154,7 +154,7 @@ public class MainActivity extends AppCompatActivity implements IBluetoothFoundOb
         writer.write(
                 "timestamp_ms,device_name,accX,accY,accZ,"
                         + "asX,asY,asZ,angleX,angleY,angleZ,"
-                        + "hX,hY,hZ,temperature,batteryPercentage,version"
+                        + "hX,hY,hZ,Q0,Q1,Q2,Q3,temperature,batteryPercentage,version"
         );
         writer.newLine();
 
@@ -174,6 +174,10 @@ public class MainActivity extends AppCompatActivity implements IBluetoothFoundOb
                             + csvEscape(data.hX) + ","
                             + csvEscape(data.hY) + ","
                             + csvEscape(data.hZ) + ","
+                            + csvEscape(data.Q0) + ","
+                            + csvEscape(data.Q1) + ","
+                            + csvEscape(data.Q2) + ","
+                            + csvEscape(data.Q3) + ","
                             + csvEscape(data.temperature) + ","
                             + csvEscape(data.batteryPercentage) + ","
                             + csvEscape(data.version)
@@ -214,6 +218,11 @@ public class MainActivity extends AppCompatActivity implements IBluetoothFoundOb
         String hY;
         String hZ;
 
+        String Q0;
+        String Q1;
+        String Q2;
+        String Q3;
+
         String temperature;
         String batteryPercentage;
         String version;
@@ -223,31 +232,47 @@ public class MainActivity extends AppCompatActivity implements IBluetoothFoundOb
     private SensorData getSensorData(Bwt901ble bwt901ble, long tablet_time) {
         SensorData data = new SensorData();
 
+        // device name
         data.deviceName = bwt901ble.getDeviceName();
+
+        // parameter passed as the unified timestamp so that visualization can compute frame by frame
         data.time = tablet_time;
 
+        // acceleration data keys
         data.accX = bwt901ble.getDeviceData(WitSensorKey.AccX);
         data.accY = bwt901ble.getDeviceData(WitSensorKey.AccY);
         data.accZ = bwt901ble.getDeviceData(WitSensorKey.AccZ);
 
+        // angular velocity in XYZ
         data.asX = bwt901ble.getDeviceData(WitSensorKey.AsX);
         data.asY = bwt901ble.getDeviceData(WitSensorKey.AsY);
         data.asZ = bwt901ble.getDeviceData(WitSensorKey.AsZ);
 
+        // Euler angles
         data.angleX = bwt901ble.getDeviceData(WitSensorKey.AngleX);
         data.angleY = bwt901ble.getDeviceData(WitSensorKey.AngleY);
         data.angleZ = bwt901ble.getDeviceData(WitSensorKey.AngleZ);
 
+        // magnetometer values (compass heading in XYZ dimensions)
         data.hX = bwt901ble.getDeviceData(WitSensorKey.HX);
         data.hY = bwt901ble.getDeviceData(WitSensorKey.HY);
         data.hZ = bwt901ble.getDeviceData(WitSensorKey.HZ);
 
+        // quaternion values (stabilized 3d values that do not have gimbal lock)
+        data.Q0 = bwt901ble.getDeviceData((WitSensorKey.Q0));
+        data.Q1 = bwt901ble.getDeviceData((WitSensorKey.Q1));
+        data.Q2 = bwt901ble.getDeviceData((WitSensorKey.Q2));
+        data.Q3 = bwt901ble.getDeviceData((WitSensorKey.Q3));
+
+        // device temperature
         data.temperature = bwt901ble.getDeviceData(WitSensorKey.T);
 
+        // battery life
         data.batteryPercentage = bwt901ble.getDeviceData(
                 WitSensorKey.ElectricQuantityPercentage
         );
 
+        // device version
         data.version = bwt901ble.getDeviceData(
                 WitSensorKey.VersionNumber
         );
@@ -595,6 +620,10 @@ public class MainActivity extends AppCompatActivity implements IBluetoothFoundOb
                         + ", HX: "          + sensorData.hX
                         + ", HY: "          + sensorData.hY
                         + ", HZ: "          + sensorData.hZ
+                        + ", Q0: "          + sensorData.Q0
+                        + ", Q1: "          + sensorData.Q1
+                        + ", Q2: "          + sensorData.Q2
+                        + ", Q3: "          + sensorData.Q3
                         + ", Temperature: " + sensorData.temperature
                         + ", Battery: "     + sensorData.batteryPercentage
                         + ", Version: "     + sensorData.version
@@ -633,6 +662,10 @@ public class MainActivity extends AppCompatActivity implements IBluetoothFoundOb
         builder.append(getString(R.string.hX)).append(":").append(bwt901ble.getDeviceData(WitSensorKey.HX)).append("\t");
         builder.append(getString(R.string.hY)).append(":").append(bwt901ble.getDeviceData(WitSensorKey.HY)).append("\t");
         builder.append(getString(R.string.hZ)).append(":").append(bwt901ble.getDeviceData(WitSensorKey.HZ)).append("\n");
+        builder.append(getString(R.string.q0)).append(":").append(bwt901ble.getDeviceData(WitSensorKey.Q0)).append("\t");
+        builder.append(getString(R.string.q1)).append(":").append(bwt901ble.getDeviceData(WitSensorKey.Q1)).append("\t");
+        builder.append(getString(R.string.q2)).append(":").append(bwt901ble.getDeviceData(WitSensorKey.Q2)).append("\t");
+        builder.append(getString(R.string.q3)).append(":").append(bwt901ble.getDeviceData(WitSensorKey.Q3)).append("\n");
         builder.append(getString(R.string.t)).append(":").append(bwt901ble.getDeviceData(WitSensorKey.T)).append("\n");
         builder.append(getString(R.string.electricQuantityPercentage)).append(":").append(bwt901ble.getDeviceData(WitSensorKey.ElectricQuantityPercentage)).append("\n");
         builder.append(getString(R.string.versionNumber)).append(":").append(bwt901ble.getDeviceData(WitSensorKey.VersionNumber)).append("\n");
