@@ -20,7 +20,7 @@ To maintain compatibility with the SM-T530 tablet (which only supports up to dev
 ### Prototype Kotlin implementation of motion data visual using OpenGL ES 2.0:
 <img width="1131" height="415" alt="image" src="https://github.com/user-attachments/assets/a355b58e-e6e9-4cc0-a6ef-379d4a9c5da1" />
 
-### Other Helpful Resources
+## Other Helpful Resources
 GitBook for Android SDK: https://wit-motion.gitbook.io/witmotion-sdk/ble-5.0-protocol/sdk/android_sdk-quick-start
 
 Link to WIMotion Website for product: https://witmotion-sensor.com/collections/bluetooth-sensors/products/bluetooth-5-0-accelerometer-inclinometer-wt901blecl-mpu9250-9-axis-imu-sensor
