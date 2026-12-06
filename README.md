@@ -1,10 +1,12 @@
-Brought to you by the members of Team 2
-
 ## Project Goal:
 Create an Android Application to be used on an SM-T530 Android tablet which collects motion data from WITMotion 901BLECL sensors and visualizes said data in 3D as parts of a human wireframe.
 
+We extended the main application code from the WITMotion SDK Old_Example code found here: https://github.com/WITMOTION/WitBluetooth_BWT901BLE5_0/tree/main/Android_Java/Old_Example/wit-example-ble5
+
+To maintain compatibility with the SM-T530 tablet (which only supports up to deviceAPI v21) the Old_Example app was used.
+
 ## File Directory Tour:
-The main Android Application code (sensor data collection functionality extended from WIT Motion SDK):
+### The main Android Application code (sensor data collection functionality extended from WIT Motion SDK):
 <img width="1136" height="53" alt="image" src="https://github.com/user-attachments/assets/5152d1b4-4144-4ad6-96ce-4e41f4d128da" />
 <img width="1901" height="544" alt="image" src="https://github.com/user-attachments/assets/b7f82908-dd3e-4c48-bfd0-40472d1ff672" />
 
@@ -17,3 +19,8 @@ The main Android Application code (sensor data collection functionality extended
 
 ### Prototype Kotlin implementation of motion data visual using OpenGL ES 2.0:
 <img width="1131" height="415" alt="image" src="https://github.com/user-attachments/assets/a355b58e-e6e9-4cc0-a6ef-379d4a9c5da1" />
+
+### Other Helpful Resources
+GitBook for Android SDK: https://wit-motion.gitbook.io/witmotion-sdk/ble-5.0-protocol/sdk/android_sdk-quick-start
+
+Link to WIMotion Website for product: https://witmotion-sensor.com/collections/bluetooth-sensors/products/bluetooth-5-0-accelerometer-inclinometer-wt901blecl-mpu9250-9-axis-imu-sensor
