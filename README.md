@@ -1,0 +1,19 @@
+Brought to you by the members of Team 2
+
+## Project Goal:
+Create an Android Application to be used on an SM-T530 Android tablet which collects motion data from WITMotion 901BLECL sensors and visualizes said data in 3D as parts of a human wireframe.
+
+## File Directory Tour:
+The main Android Application code (sensor data collection functionality extended from WIT Motion SDK):
+<img width="1136" height="53" alt="image" src="https://github.com/user-attachments/assets/5152d1b4-4144-4ad6-96ce-4e41f4d128da" />
+<img width="1901" height="544" alt="image" src="https://github.com/user-attachments/assets/b7f82908-dd3e-4c48-bfd0-40472d1ff672" />
+
+### The robust functional demo of data visualization with skeleton wireframe (sensor data visualization functionality with OpenGL ES 2.0):
+<img width="1131" height="53" alt="image" src="https://github.com/user-attachments/assets/a30d3651-8daf-4e43-acb2-328a1538fac0" />
+
+### Mockup Kotlin Pages:
+<img width="1133" height="50" alt="image" src="https://github.com/user-attachments/assets/ec39360c-6f92-411f-b029-ccd19ab415f4" />
+<img width="1128" height="58" alt="image" src="https://github.com/user-attachments/assets/a4733ad7-3c26-44d4-88f1-85dbd5065c2e" />
+
+### Prototype Kotlin implementation of Motion data using OpenGL ES 2.0:
+<img width="1131" height="415" alt="image" src="https://github.com/user-attachments/assets/a355b58e-e6e9-4cc0-a6ef-379d4a9c5da1" />
