@@ -8,14 +8,16 @@ To maintain compatibility with the SM-T530 tablet (which only supports up to dev
 ## File Directory Tour:
 ### Main Code:
 #### The main Android Application code (sensor data collection functionality extended from WIT Motion SDK):
-<img width="1136" height="53" alt="image" src="https://github.com/user-attachments/assets/5152d1b4-4144-4ad6-96ce-4e41f4d128da" />
-<img width="1901" height="544" alt="image" src="https://github.com/user-attachments/assets/b7f82908-dd3e-4c48-bfd0-40472d1ff672" />
+<img width="1331" height="69" alt="image" src="https://github.com/user-attachments/assets/ac452b45-7ec7-42d1-97bf-ab431a5c772c" />
+<img width="1883" height="388" alt="image" src="https://github.com/user-attachments/assets/a9ca2700-37c6-49ca-b6e5-04bdd0033b24" />
 
-#### The robust functional demo of data visualization with skeleton wireframe (sensor data visualization functionality with OpenGL ES 2.0):
-<img width="1131" height="53" alt="image" src="https://github.com/user-attachments/assets/a30d3651-8daf-4e43-acb2-328a1538fac0" />
-<img width="1907" height="729" alt="image" src="https://github.com/user-attachments/assets/cdb2f06c-384a-4714-8281-d415dbad7953" />
 
-### Integration Testing Code, Mockups, and Prototyping
+#### The robust functional standalone demo of 3D data visualization with skeleton wireframe (sensor data visualization functionality with OpenGL ES 2.0):
+<img width="1054" height="77" alt="image" src="https://github.com/user-attachments/assets/98d68db0-1871-497b-93f2-b85db4d5d50f" />
+<img width="1890" height="546" alt="image" src="https://github.com/user-attachments/assets/e5d5c97b-27c3-4556-b916-6de3e2a70293" />
+
+
+### Mockups, Prototyping, Integration Testing/Design Code
 #### Mockup Kotlin Pages:
 <img width="1133" height="50" alt="image" src="https://github.com/user-attachments/assets/ec39360c-6f92-411f-b029-ccd19ab415f4" />
 <img width="1128" height="58" alt="image" src="https://github.com/user-attachments/assets/a4733ad7-3c26-44d4-88f1-85dbd5065c2e" />
